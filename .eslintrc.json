@@ -1,0 +1,22 @@
+{
+  "parserOptions": {
+    "ecmaVersion": 2023,
+    "sourceType": "module"
+  },
+  "env": {
+    "es2023": true,
+    "browser": true
+  },
+  "extends": "htmlacademy/vanilla",
+  "rules": {
+    "no-console": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/js/_*.js"],
+      "rules": {
+        "check-file/filename-naming-convention": "off"
+      }
+    }
+  ]
+}

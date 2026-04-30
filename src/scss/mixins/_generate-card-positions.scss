@@ -1,0 +1,10 @@
+@use "sass:list";
+
+@mixin generate-card-positions($map) {
+  @each $name, $position in $map {
+    &--#{$name} {
+      grid-column: list.nth($position, 1);
+      grid-row: list.nth($position, 2);
+    }
+  }
+}

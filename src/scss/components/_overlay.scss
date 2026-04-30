@@ -1,0 +1,17 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  pointer-events: none;
+  backdrop-filter: blur(18px);
+
+  &--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}

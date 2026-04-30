@@ -1,5 +1,7 @@
 import revRewrite from "gulp-rev-rewrite";
-import { readFileSync } from "fs";
+import {
+  readFileSync
+} from "fs";
 
 export const rewrite = () => {
   const manifest = readFileSync('app/rev.json');
@@ -9,10 +11,9 @@ export const rewrite = () => {
       manifest
     }))
     .pipe(app.gulp.dest(app.paths.buildCssFolder));
-    return app.gulp.src(`${app.paths.base.build}/**/*.html`)
+  return app.gulp.src(`${app.paths.base.build}/**/*.html`)
     .pipe(revRewrite({
       manifest
     }))
     .pipe(app.gulp.dest(app.paths.base.build));
 }
-

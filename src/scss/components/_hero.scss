@@ -1,0 +1,309 @@
+.hero {
+  &__wrapper {
+    position: relative;
+    padding-top: 203px;
+    padding-bottom: 248px;
+
+    @media (width <= 1200px) {
+      padding-top: 180px;
+      padding-bottom: 220px;
+    }
+
+    @media (width <= 768px) {
+      padding-top: 160px;
+      padding-bottom: 300px;
+    }
+
+    @include mobile {
+      padding-top: 209px;
+      padding-bottom: 353px;
+    }
+  }
+
+  &__title {
+    margin: 0 0 24px;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 90px;
+    line-height: 0.88;
+    letter-spacing: 0;
+    color: var(--text-color);
+
+    @media (width <= 1200px) {
+      margin-bottom: 20px;
+      font-size: 75px;
+    }
+
+    @media (width <= 768px) {
+      margin-bottom: 15px;
+      font-size: 55px;
+    }
+
+    @include mobile {
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  &__title span {
+    display: block;
+    padding: 5px 0 0 344px;
+
+    @media (width <= 1200px) {
+      padding-left: 250px;
+    }
+
+    @media (width <= 768px) {
+      padding-left: 120px;
+    }
+
+    @include mobile {
+      padding: 2px 0 0 41px;
+    }
+  }
+
+  &__subtitle {
+    margin: 0 0 51px 345px;
+    font-family: var(--font-second);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--text-color);
+
+    @media (width <= 1200px) {
+      margin-bottom: 40px;
+      margin-left: 250px;
+      font-size: 20px;
+    }
+
+    @media (width <= 768px) {
+      margin-bottom: 30px;
+      margin-left: 120px;
+      font-size: 18px;
+    }
+
+    @include mobile {
+      margin: 0 0 41px 41px;
+      font-size: 18px;
+    }
+  }
+
+  &__btn {
+    margin-left: 344px;
+    padding: 18px 25px;
+    transition: margin-left 0.3s ease;
+
+    @media (width <= 1200px) {
+      margin-left: 250px;
+    }
+
+    @media (width <= 768px) {
+      margin-left: 120px;
+    }
+
+    @include mobile {
+      margin-left: 42px;
+    }
+  }
+
+  &__card {
+    position: absolute;
+    transition: all 0.3s ease;
+  }
+
+  &__image {
+    display: block;
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    @include mobile {
+      border-radius: 16px;
+    }
+  }
+
+  &__card--left {
+    left: 94px;
+    bottom: 118px;
+    width: 175px;
+    height: 256px;
+
+    @media (width <= 1200px) {
+      left: 70px;
+      bottom: 100px;
+      width: 150px;
+      height: 220px;
+    }
+
+    @media (width <= 768px) {
+      left: 40px;
+      bottom: 100px;
+      width: 130px;
+      height: 190px;
+    }
+
+    @include mobile {
+      left: 15px;
+      bottom: 128px;
+      width: 117px;
+      height: 171px;
+    }
+  }
+
+  &__card--right-top {
+    right: 153px;
+    top: 34px;
+    width: 329px;
+    height: 200px;
+
+    @media (width <= 1350px) {
+      right: 110px;
+      top: 25px;
+      width: 280px;
+      height: 170px;
+    }
+
+    @media (width <= 1120px) {
+      right: 70px;
+      top: 15px;
+      width: 240px;
+      height: 145px;
+    }
+
+    @include mobile {
+      right: 91px;
+      top: 39px;
+      width: 221px;
+      height: 135px;
+    }
+  }
+
+  &__card--right-bottom {
+    right: 270px;
+    bottom: 97px;
+    width: 329px;
+    height: 200px;
+
+    @media (width <= 1200px) {
+      right: 180px;
+      bottom: 80px;
+      width: 280px;
+      height: 170px;
+    }
+
+    @media (width <= 960px) {
+      right: 100px;
+      bottom: 50px;
+      width: 240px;
+      height: 145px;
+    }
+
+    @include mobile {
+      right: 15px;
+      bottom: 60px;
+      width: 221px;
+      height: 135px;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: var(--font-third);
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--light-color);
+    background-color: var(--blue-color);
+    transition: all 0.3s ease;
+  }
+
+  &__label::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 26px;
+    height: 26px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  &__label--artur {
+    left: -125px;
+    bottom: 114px;
+  }
+
+  &__label--artur::before {
+    left: -27px;
+    top: -26px;
+    background-image: url("../img/svg/hand.svg");
+  }
+
+  @media (width <= 768px) {
+    &__label--artur {
+      left: -100px;
+      bottom: 80px;
+    }
+  }
+
+  @include mobile {
+    &__label--artur {
+      left: -105px;
+      bottom: 64px;
+    }
+  }
+
+  &__label--sergey {
+    left: 221px;
+    bottom: -8px;
+  }
+
+  &__label--sergey::before {
+    left: -26px;
+    top: -25px;
+    background-image: url("../img/svg/cursor.svg");
+  }
+
+  @media (width <= 768px) {
+    &__label--sergey {
+      left: 160px;
+      bottom: -20px;
+    }
+  }
+
+  @include mobile {
+    &__label--sergey {
+      left: 137px;
+      bottom: -68px;
+    }
+  }
+
+  &__label--misha {
+    left: 374px;
+    bottom: 125px;
+  }
+
+  &__label--misha::before {
+    left: -24px;
+    top: -25px;
+    background-image: url("../img/svg/cursor.svg");
+  }
+
+  @media (width <= 768px) {
+    &__label--misha {
+      left: 220px;
+      bottom: 90px;
+    }
+  }
+
+  @include mobile {
+    &__label--misha {
+      left: 39px;
+      bottom: 164px;
+    }
+  }
+}

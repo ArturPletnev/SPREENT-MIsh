@@ -29,3 +29,4 @@ export const styles = () => {
     .pipe(app.gulp.dest(app.paths.buildCssFolder, { sourcemaps: '.' }))
     .pipe(browserSync.stream());
 };
+

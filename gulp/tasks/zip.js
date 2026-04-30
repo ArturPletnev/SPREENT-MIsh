@@ -18,3 +18,4 @@ export const zipFiles = () => {
     .pipe(zip(`${rootFolder}.zip`))
     .pipe(app.gulp.dest(app.paths.base.build));
 }
+

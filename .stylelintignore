@@ -1,2 +1,10 @@
 app/**/*.css
 src/scss/vendor/**/*
+# Игнорируем служебные файлы сборки
+src/scss/mixins/
+src/scss/vendor.scss
+src/scss/_functions.scss
+src/scss/_fonts.scss
+src/scss/_settings.scss
+src/scss/_mixins.scss
+src/scss/main.scss

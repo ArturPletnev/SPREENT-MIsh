@@ -1,5 +1,5 @@
 import JustValidate from 'just-validate';
-import Inputmask from "../../../node_modules/inputmask/dist/inputmask.es6.js";
+import Inputmask from '../../../node_modules/inputmask/dist/inputmask.es6.js';
 
 export const validateForms = (selector, rules, checkboxes = [], afterSend) => {
   const form = document?.querySelector(selector);
@@ -19,11 +19,11 @@ export const validateForms = (selector, rules, checkboxes = [], afterSend) => {
     const inputMask = new Inputmask('+7 (999) 999-99-99');
     inputMask.mask(telSelector);
 
-    for (let item of rules) {
+    for (const item of rules) {
       if (item.tel) {
         item.rules.push({
           rule: 'function',
-          validator: function() {
+          validator() {
             const phone = telSelector.inputmask.unmaskedvalue();
             return phone.length === 10;
           },
@@ -35,41 +35,31 @@ export const validateForms = (selector, rules, checkboxes = [], afterSend) => {
 
   const validation = new JustValidate(selector);
 
-  for (let item of rules) {
-    validation
-      .addField(item.ruleSelector, item.rules);
+  for (const item of rules) {
+    validation.addField(item.ruleSelector, item.rules);
   }
 
   if (checkboxes.length) {
-    for (let item of checkboxes) {
-      validation
-        .addRequiredGroup(
-          `${item.selector}`,
-          `${item.errorMessage}`
-        )
+    for (const item of checkboxes) {
+      validation.addRequiredGroup(item.selector, item.errorMessage);
     }
   }
 
   validation.onSuccess((ev) => {
-    let formData = new FormData(ev.target);
+    const formData = new FormData(ev.target);
+    const xhr = new XMLHttpRequest();
 
-    let xhr = new XMLHttpRequest();
-
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState === 4) {
-        if (xhr.status === 200) {
-          if (afterSend) {
-            afterSend();
-          }
-          console.log('Отправлено');
+    xhr.onreadystatechange = () => {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        if (afterSend) {
+          afterSend();
         }
+        console.log('Отправлено');
       }
-    }
+    };
 
     xhr.open('POST', 'mail.php', true);
     xhr.send(formData);
-
     ev.target.reset();
-  })
-
+  });
 };

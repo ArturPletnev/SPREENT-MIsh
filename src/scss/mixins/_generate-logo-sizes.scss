@@ -1,0 +1,10 @@
+@use "sass:list";
+
+@mixin generate-logo-sizes($map) {
+  @each $name, $sizes in $map {
+    &--#{$name} {
+      width: list.nth($sizes, 1);
+      height: list.nth($sizes, 2);
+    }
+  }
+}

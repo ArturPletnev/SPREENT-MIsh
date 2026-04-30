@@ -4,7 +4,9 @@ import cheerio from 'gulp-cheerio';
 import replace from 'gulp-replace';
 
 export const svgSprites = () => {
-  return app.gulp.src(app.paths.srcSvg, { encoding: false })
+  return app.gulp.src(app.paths.srcSvg, {
+      encoding: false
+    })
     .pipe(
       svgmin({
         js2svg: {

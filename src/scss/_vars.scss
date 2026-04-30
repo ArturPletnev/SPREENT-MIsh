@@ -1,12 +1,25 @@
-// если вы хотите использовать sass-переменные - удалите root
-// colors
 :root {
-  // base
-  --font-family: "Open Sans", sans-serif;
-  --content-width: 1170px;
-  --container-offset: 15px;
-  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+  // Шрифты
+  --font-family: "LoosWide", sans-serif;
+  --font-second: "Manrope", sans-serif;
+  --font-third: "Inter", sans-serif;
 
-  // colors
-  --light-color: #fff;
+  // Отступы контейнера по умолчанию (десктоп, 1440px)
+  --container-padding: 40px;
+
+  // Цвета
+  --light-color: #ffffff;
+  --blue-color: #1859ff;
+  --color-accent: #d9f243;
+  --text-color: #0d1627;
+  --line-color: #dee9ed;
+  --text-light: rgba(13, 22, 39, 0.7);
+  --card-color: #eef4f6;
+  --grey-color: rgba(13, 22, 39, 0.4);
+}
+
+@include mobile {
+  :root {
+    --container-padding: 15px;
+  }
 }

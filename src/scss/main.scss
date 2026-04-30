@@ -1,16 +1,28 @@
 // базовые подключения
-@import "vars";
 @import "mixins";
+@import "vars";
 @import "fonts";
 @import "settings";
 
 // подключения компонентов страницы
+@import "./components/overlay";
 @import "./components/header";
+@import "./components/nav";
+@import "./components/hero";
+@import "./components/about-card";
+@import "./components/about";
+@import "./components/community";
+@import "./components/price";
+@import "./components/work";
+@import "./components/certificate";
+@import "./components/form";
+@import "./components/footer";
 
-// тестовые стили, удалите их
-.page__body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--vh);
+// тестовые стили
+body {
+  margin: 0;
+  min-width: 480px;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: var(--light-color);
 }

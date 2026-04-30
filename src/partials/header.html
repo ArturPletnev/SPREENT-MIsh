@@ -1,3 +1,26 @@
 <header class="header">
-  <div class="container"></div>
+  <div class="container">
+    <div class="header__wrapper">
+
+      <a href="index.html" class="header__logo" aria-label="На главную">
+        <svg class="header__logo-icon" width="127" height="28" aria-hidden="true">
+          <use xlink:href="img/sprite.svg#logo"></use>
+        </svg>
+      </a>
+
+      <nav class="nav" id="main-nav" data-menu>
+        <ul class="nav__list list-reset">
+          <li class="nav__item" data-menu-item><a href="#" class="nav__link">Об академии</a></li>
+          <li class="nav__item" data-menu-item><a href="#" class="nav__link">Курсы</a></li>
+          <li class="nav__item" data-menu-item><a href="#" class="nav__link">Корпоративное обучение</a></li>
+        </ul>
+      </nav>
+
+      <a href="#upgrade" class="header__btn button">Начать</a>
+
+        <button class="header__burger burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" data-burger>
+        </button>
+
+    </div>
+  </div>
 </header>
